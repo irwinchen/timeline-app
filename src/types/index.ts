@@ -18,7 +18,7 @@ export interface Technology {
   Access_Pop_Percent: number;
   Description: string;
   // Optional fields for enhanced features
-  image?: string;
+  image_url?: string;
   details?: string;
 }
 

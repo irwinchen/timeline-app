@@ -8,7 +8,8 @@ import { CATEGORIES, CATEGORY_COLORS } from './utils/timelineUtils';
 
 function App() {
   const [data, setData] = useState<ProcessedTechnology[]>([]);
-  const [filteredData, setFilteredData] = useState<ProcessedTechnology[]>([]);
+  // Filtered data is derived from data and selectedCategories, so we use useMemo instead of state
+  // to avoid the "setState in useEffect" warning and unnecessary re-renders.
   const [events, setEvents] = useState<ExternalEvent[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<Category[]>(CATEGORIES as Category[]);
   const [hoveredTech, setHoveredTech] = useState<ProcessedTechnology | null>(null);
@@ -19,25 +20,24 @@ function App() {
   useEffect(() => {
     loadData().then(({ technologies, events }) => {
       setData(technologies);
-      setFilteredData(technologies);
       setEvents(events);
       setLoading(false);
     });
   }, []);
 
-  useEffect(() => {
-    setFilteredData(data.filter(d => selectedCategories.includes(d.Category)));
-  }, [selectedCategories, data]);
+  const filteredData = React.useMemo(() => {
+    return data.filter(d => selectedCategories.includes(d.Category));
+  }, [data, selectedCategories]);
 
-  const handleCategoryToggle = (category: Category) => {
+  const handleCategoryToggle = React.useCallback((category: Category) => {
     setSelectedCategories(prev => 
       prev.includes(category) 
         ? prev.filter(c => c !== category)
         : [...prev, category]
     );
-  };
+  }, []);
 
-  const handleTooltip = (event: React.MouseEvent | MouseEvent, tech: ProcessedTechnology | null) => {
+  const handleTooltip = React.useCallback((event: React.MouseEvent | MouseEvent, tech: ProcessedTechnology | null) => {
     if (tech) {
       setHoveredTech(tech);
       setTooltipPos({ x: event.clientX, y: event.clientY });
@@ -45,19 +45,11 @@ function App() {
       setHoveredTech(null);
       setTooltipPos(null);
     }
-  };
+  }, []);
 
-  // Add click handler to the chart container to capture clicks on nodes
-  // Note: The actual click handling on nodes is done in D3, but we can also pass a handler
-  // For now, let's modify TimelineChart to accept an onClick prop, or just use the fact that we can't easily pass React functions into D3 events without some wrapping.
-  // Actually, in TimelineChart.tsx we didn't add an onClick handler yet. Let's do that.
-  // Wait, I can't edit TimelineChart.tsx in this file. I will assume I'll update it or use a workaround.
-  // Workaround: The D3 component can handle the click and call a prop.
-  
-  // Let's assume TimelineChart will be updated to accept onTechClick
-  const handleTechClick = (tech: ProcessedTechnology) => {
+  const handleTechClick = React.useCallback((tech: ProcessedTechnology) => {
     setSelectedTech(tech);
-  };
+  }, []);
 
   if (loading) {
     return <div className="h-screen w-screen flex items-center justify-center bg-background text-primary">Loading Timeline...</div>;
@@ -67,7 +59,7 @@ function App() {
     <div className="h-screen w-screen bg-background overflow-hidden relative">
       {/* Header */}
       <div className="fixed top-0 left-0 right-0 p-6 z-10 pointer-events-none bg-gradient-to-b from-background via-background/85 to-transparent">
-        <h1 className="text-2xl font-semibold text-primary mb-1">The History of Human Communication</h1>
+        <h1 className="text-2xl font-semibold text-[#E53E33] mb-1">The History of Human Communication</h1>
         <div className="text-xs font-light text-[#888]">Timeline of communication technologies from 50,000 BCE to present</div>
       </div>
 
@@ -78,7 +70,7 @@ function App() {
 
       {/* Legend / Controls */}
       <div className="fixed bottom-16 left-5 bg-[#141414]/95 border border-[#333] p-4 z-10 max-w-[200px]">
-        <div className="font-semibold mb-2 text-primary text-[11px]">Categories (Filter)</div>
+        <div className="font-semibold mb-2 text-[#E53E33] text-[11px]">Categories</div>
         <div className="flex flex-col gap-1.5">
           {CATEGORIES.map(cat => (
             <label key={cat} className="flex items-center gap-2 cursor-pointer hover:bg-white/5 p-0.5 rounded transition-colors">
@@ -97,6 +89,9 @@ function App() {
               </span>
             </label>
           ))}
+        </div>
+        <div className="mt-4 pt-3 border-t border-[#333] text-[9px] text-[#666] leading-relaxed">
+            Each horizontal line represents a communication technology's timeline. Hover for details.
         </div>
       </div>
 

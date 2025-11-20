@@ -58,7 +58,14 @@ export const TimelineChart: React.FC<TimelineChartProps> = ({ data, events, onTo
             .attr('height', chartHeight);
 
         // Create gradients for declining technologies
-        const createOpacityGradient = (techName: string, config: any) => {
+        interface GradientConfig {
+            startYear: number;
+            endYear: number;
+            fadeStart: number;
+            fadeOpacity: number;
+        }
+
+        const createOpacityGradient = (techName: string, config: GradientConfig) => {
             const gradientId = `${techName.toLowerCase().replace(/\s+/g, '-')}-opacity-gradient`;
             const gradient = defs.append('linearGradient')
                 .attr('id', gradientId)
@@ -90,7 +97,7 @@ export const TimelineChart: React.FC<TimelineChartProps> = ({ data, events, onTo
                 .attr('stop-opacity', config.fadeOpacity);
         };
 
-        const gradientConfigs = {
+        const gradientConfigs: Record<string, GradientConfig> = {
             "Phonograph": { startYear: 1877, endYear: 2025, fadeStart: 1995, fadeOpacity: 0.2 },
             "Woodblock Printing": { startYear: 700, endYear: 2025, fadeStart: 1800, fadeOpacity: 0.05 },
             "Telegraph": { startYear: 1844, endYear: 2006, fadeStart: 1920, fadeOpacity: 0.05 },
@@ -169,7 +176,7 @@ export const TimelineChart: React.FC<TimelineChartProps> = ({ data, events, onTo
         // Draw technologies
         orderedTechnologies.forEach((tech, techIndex) => {
             const yPos = getYPosition(techIndex);
-            const line = d3.line<any>()
+            const line = d3.line<{year: number, value: number}>()
                 .x(d => xScale(d.year))
                 .y(yPos)
                 .curve(d3.curveMonotoneX);
@@ -180,7 +187,7 @@ export const TimelineChart: React.FC<TimelineChartProps> = ({ data, events, onTo
                 : 2025;
 
             // Filter series for display
-            let filteredSeries = tech.series.filter(d =>
+            const filteredSeries = tech.series.filter(d =>
                 d.year >= tech.Year_Numeric && d.year <= endYear
             );
             
@@ -372,7 +379,7 @@ export const TimelineChart: React.FC<TimelineChartProps> = ({ data, events, onTo
                 // Update lines, arrows, dots, labels
                 orderedTechnologies.forEach((tech, techIndex) => {
                     const yPos = getYPosition(techIndex);
-                    const line = d3.line<any>()
+                    const line = d3.line<{year: number, value: number}>()
                         .x(d => newXScale(d.year))
                         .y(yPos)
                         .curve(d3.curveMonotoneX);
@@ -382,7 +389,7 @@ export const TimelineChart: React.FC<TimelineChartProps> = ({ data, events, onTo
                         ? (declineInfo.endYear || declineInfo.declineStart + declineInfo.declineYears)
                         : 2025;
                     
-                    let filteredSeries = tech.series.filter(d =>
+                    const filteredSeries = tech.series.filter(d =>
                         d.year >= tech.Year_Numeric && d.year <= endYear
                     );
                     
@@ -422,7 +429,7 @@ export const TimelineChart: React.FC<TimelineChartProps> = ({ data, events, onTo
         svg.call(zoom);
         svg.call(zoom.transform, initialTransform);
 
-    }, [data, events]);
+    }, [data, events, onTooltip, onTechClick]);
 
 
     return (

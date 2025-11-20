@@ -45,9 +45,9 @@ export const Overlay: React.FC<OverlayProps> = ({ tech, onClose }) => {
                         {tech.Description}
                     </p>
                     
-                    {tech.image && (
+                    {tech.image_url && (
                         <div className="my-6">
-                            <img src={tech.image} alt={tech.Watershed} className="w-full rounded-lg border border-[#333]" />
+                            <img src={tech.image_url} alt={tech.Watershed} className="w-full rounded-lg border border-[#333]" />
                             <p className="text-center text-[#666] text-xs mt-2">Visual representation of {tech.Watershed}</p>
                         </div>
                     )}
