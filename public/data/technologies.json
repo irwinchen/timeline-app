@@ -1,0 +1,227 @@
+[
+    {
+        "id": "spoken-language",
+        "Watershed": "Spoken Language",
+        "Category": "Oral",
+        "Year_Numeric": -50000,
+        "Speed_MPH": 3,
+        "Access_Pop_Percent": 100,
+        "Description": "Immediate face-to-face communication. Universal baseline."
+    },
+    {
+        "id": "visual-art",
+        "Watershed": "Visual Art",
+        "Category": "Visual",
+        "Year_Numeric": -40000,
+        "Speed_MPH": 3,
+        "Access_Pop_Percent": 1,
+        "Description": "Permanent visual representation from cave paintings to modern art."
+    },
+    {
+        "id": "cuneiform",
+        "Watershed": "Cuneiform",
+        "Category": "Writing",
+        "Year_Numeric": -3200,
+        "Speed_MPH": 4,
+        "Access_Pop_Percent": 0.1,
+        "Description": "Wedge-shaped writing on clay tablets in Mesopotamia."
+    },
+    {
+        "id": "hieroglyphics",
+        "Watershed": "Hieroglyphics",
+        "Category": "Writing",
+        "Year_Numeric": -3100,
+        "Speed_MPH": 4,
+        "Access_Pop_Percent": 0.1,
+        "Description": "Pictographic and logographic script in ancient Egypt."
+    },
+    {
+        "id": "logographic-writing",
+        "Watershed": "Logographic Writing",
+        "Category": "Writing",
+        "Year_Numeric": -1200,
+        "Speed_MPH": 5,
+        "Access_Pop_Percent": 1,
+        "Description": "Chinese characters representing words or morphemes."
+    },
+    {
+        "id": "alphabet",
+        "Watershed": "Alphabet",
+        "Category": "Writing",
+        "Year_Numeric": -1800,
+        "Speed_MPH": 10,
+        "Access_Pop_Percent": 2,
+        "Description": "Democratized learning of writing."
+    },
+    {
+        "id": "paper",
+        "Watershed": "Paper",
+        "Category": "Writing",
+        "Year_Numeric": -3000,
+        "Speed_MPH": 10,
+        "Access_Pop_Percent": 5,
+        "Description": "Portable writing medium from papyrus to modern paper."
+    },
+    {
+        "id": "woodblock-printing",
+        "Watershed": "Woodblock Printing",
+        "Category": "Print",
+        "Year_Numeric": 700,
+        "Speed_MPH": 15,
+        "Access_Pop_Percent": 5,
+        "Description": "Mass production of texts/images."
+    },
+    {
+        "id": "printing-press",
+        "Watershed": "Printing Press",
+        "Category": "Print",
+        "Year_Numeric": 1440,
+        "Speed_MPH": 20,
+        "Access_Pop_Percent": 15,
+        "Description": "Mass distribution of knowledge."
+    },
+    {
+        "id": "postal-systems",
+        "Watershed": "Postal Systems",
+        "Category": "Infrastructure",
+        "Year_Numeric": 1600,
+        "Speed_MPH": 25,
+        "Access_Pop_Percent": 20,
+        "Description": "Organized networks of correspondence."
+    },
+    {
+        "id": "photography",
+        "Watershed": "Photography",
+        "Category": "Visual",
+        "Year_Numeric": 1826,
+        "Speed_MPH": 30,
+        "Access_Pop_Percent": 1,
+        "Description": "Capture of objective reality."
+    },
+    {
+        "id": "telegraph",
+        "Watershed": "Telegraph",
+        "Category": "Electronic",
+        "Year_Numeric": 1844,
+        "Speed_MPH": 670616629,
+        "Access_Pop_Percent": 0.1,
+        "Description": "Instant point-to-point text."
+    },
+    {
+        "id": "universal-postal-union",
+        "Watershed": "Universal Postal Union",
+        "Category": "Infrastructure",
+        "Year_Numeric": 1874,
+        "Speed_MPH": 40,
+        "Access_Pop_Percent": 50,
+        "Description": "Standardized global mail."
+    },
+    {
+        "id": "telephone",
+        "Watershed": "Telephone",
+        "Category": "Electronic",
+        "Year_Numeric": 1876,
+        "Speed_MPH": 670616629,
+        "Access_Pop_Percent": 5,
+        "Description": "Instant point-to-point voice."
+    },
+    {
+        "id": "phonograph",
+        "Watershed": "Phonograph",
+        "Category": "Audio",
+        "Year_Numeric": 1877,
+        "Speed_MPH": 40,
+        "Access_Pop_Percent": 5,
+        "Description": "Preservation of sound."
+    },
+    {
+        "id": "cinema",
+        "Watershed": "Cinema",
+        "Category": "Visual",
+        "Year_Numeric": 1895,
+        "Speed_MPH": 50,
+        "Access_Pop_Percent": 30,
+        "Description": "Mass visual storytelling."
+    },
+    {
+        "id": "radio",
+        "Watershed": "Radio",
+        "Category": "Broadcast",
+        "Year_Numeric": 1920,
+        "Speed_MPH": 670616629,
+        "Access_Pop_Percent": 40,
+        "Description": "Instant one-to-many audio."
+    },
+    {
+        "id": "television",
+        "Watershed": "Television",
+        "Category": "Broadcast",
+        "Year_Numeric": 1950,
+        "Speed_MPH": 670616629,
+        "Access_Pop_Percent": 50,
+        "Description": "Instant one-to-many video."
+    },
+    {
+        "id": "satellites",
+        "Watershed": "Satellites",
+        "Category": "Broadcast",
+        "Year_Numeric": 1962,
+        "Speed_MPH": 670616629,
+        "Access_Pop_Percent": 60,
+        "Description": "Simultaneous global broadcast."
+    },
+    {
+        "id": "computers-internet",
+        "Watershed": "Computers & Internet",
+        "Category": "Digital",
+        "Year_Numeric": 1990,
+        "Speed_MPH": 670616629,
+        "Access_Pop_Percent": 15,
+        "Description": "Networked digital information."
+    },
+    {
+        "id": "world-wide-web",
+        "Watershed": "World Wide Web",
+        "Category": "Digital",
+        "Year_Numeric": 1991,
+        "Speed_MPH": 670616629,
+        "Access_Pop_Percent": 20,
+        "Description": "Democratized publishing."
+    },
+    {
+        "id": "mobile-phones",
+        "Watershed": "Mobile Phones",
+        "Category": "Digital",
+        "Year_Numeric": 1995,
+        "Speed_MPH": 670616629,
+        "Access_Pop_Percent": 30,
+        "Description": "Untethered communication."
+    },
+    {
+        "id": "social-media",
+        "Watershed": "Social Media",
+        "Category": "Digital",
+        "Year_Numeric": 2004,
+        "Speed_MPH": 670616629,
+        "Access_Pop_Percent": 45,
+        "Description": "Many-to-many interaction."
+    },
+    {
+        "id": "smartphone",
+        "Watershed": "Smartphone",
+        "Category": "Digital",
+        "Year_Numeric": 2007,
+        "Speed_MPH": 670616629,
+        "Access_Pop_Percent": 50,
+        "Description": "Convergence of all media."
+    },
+    {
+        "id": "generative-ai",
+        "Watershed": "Generative AI",
+        "Category": "Digital",
+        "Year_Numeric": 2023,
+        "Speed_MPH": 670616629,
+        "Access_Pop_Percent": 65,
+        "Description": "Automated synthesis of content."
+    }
+]

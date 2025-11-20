@@ -1,0 +1,56 @@
+[
+    {
+        "id": "agricultural-revolution",
+        "title": "Agricultural Revolution",
+        "year": -10000,
+        "description": "Transition from hunting and gathering to agriculture and settlement."
+    },
+    {
+        "id": "fall-of-rome",
+        "title": "Fall of Western Rome",
+        "year": 476,
+        "description": "The fall of the Western Roman Empire, marking the start of the Middle Ages."
+    },
+    {
+        "id": "black-death",
+        "title": "Black Death",
+        "year": 1347,
+        "description": "Devastating pandemic that killed a large portion of the Eurasian population."
+    },
+    {
+        "id": "columbus-voyage",
+        "title": "Columbus's Voyage",
+        "year": 1492,
+        "description": "Beginning of widespread European exploration and colonization of the Americas."
+    },
+    {
+        "id": "industrial-revolution",
+        "title": "Industrial Revolution",
+        "year": 1760,
+        "description": "Transition to new manufacturing processes in Europe and the US."
+    },
+    {
+        "id": "ww1",
+        "title": "World War I",
+        "year": 1914,
+        "description": "Global war originating in Europe."
+    },
+    {
+        "id": "ww2",
+        "title": "World War II",
+        "year": 1939,
+        "description": "Global war involving the vast majority of the world's countries."
+    },
+    {
+        "id": "moon-landing",
+        "title": "Apollo 11 Moon Landing",
+        "year": 1969,
+        "description": "First humans land on the Moon."
+    },
+    {
+        "id": "covid-19",
+        "title": "COVID-19 Pandemic",
+        "year": 2020,
+        "description": "Global pandemic caused by SARS-CoV-2."
+    }
+]
