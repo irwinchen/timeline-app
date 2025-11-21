@@ -69,7 +69,11 @@ export const Tooltip: React.FC<TooltipProps> = ({ tech, position }) => {
             </div>
             {tech.image_url && (
                 <div className="mt-2">
-                    <img src={tech.image_url} alt={tech.Watershed} className="w-full h-auto rounded border border-[#333]" />
+                    <img 
+                        src={tech.image_url.startsWith('/') ? import.meta.env.BASE_URL + tech.image_url.slice(1) : tech.image_url} 
+                        alt={tech.Watershed} 
+                        className="w-full h-auto rounded border border-[#333]" 
+                    />
                 </div>
             )}
             <div className="mt-2 text-[9px] text-[#666] italic">Click for more details</div>

@@ -42,12 +42,16 @@ export const Overlay: React.FC<OverlayProps> = ({ tech, onClose }) => {
 
                 <div className="prose prose-invert prose-sm max-w-none">
                     <p className="text-lg leading-relaxed text-[#e0e0e0] mb-6">
-                        {tech.Description}
+                        {tech.details || tech.Description}
                     </p>
                     
                     {tech.image_url && (
                         <div className="my-6">
-                            <img src={tech.image_url} alt={tech.Watershed} className="w-full rounded-lg border border-[#333]" />
+                            <img 
+                                src={tech.image_url.startsWith('/') ? import.meta.env.BASE_URL + tech.image_url.slice(1) : tech.image_url} 
+                                alt={tech.Watershed} 
+                                className="w-full rounded-lg border border-[#333]" 
+                            />
                             <p className="text-center text-[#666] text-xs mt-2">Visual representation of {tech.Watershed}</p>
                         </div>
                     )}
@@ -56,14 +60,13 @@ export const Overlay: React.FC<OverlayProps> = ({ tech, onClose }) => {
                         <div>
                             <h3 className="text-white font-semibold mb-2">Impact</h3>
                             <p className="text-[#999]">
-                                Reached {tech.Access_Pop_Percent}% of the population at its peak.
-                                This technology fundamentally shifted how humans communicate by...
+                                {tech.Impact || `Reached ${tech.Access_Pop_Percent}% of the population at its peak. This technology fundamentally shifted how humans communicate.`}
                             </p>
                         </div>
                         <div>
                             <h3 className="text-white font-semibold mb-2">Evolution</h3>
                             <p className="text-[#999]">
-                                Originated around {formatYear(tech.Year_Numeric)} and continues to influence modern systems...
+                                {tech.Evolution || `Originated around ${formatYear(tech.Year_Numeric)} and continues to influence modern systems.`}
                             </p>
                         </div>
                     </div>

@@ -20,6 +20,8 @@ export interface Technology {
   // Optional fields for enhanced features
   image_url?: string;
   details?: string;
+  Impact?: string;
+  Evolution?: string;
 }
 
 export interface TimePoint {

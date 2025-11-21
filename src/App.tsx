@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { TimelineChart } from './components/TimelineChart';
 import { Tooltip } from './components/Tooltip';
 import { Overlay } from './components/Overlay';
+import { IntroOverlay } from './components/IntroOverlay';
 import { loadData } from './utils/dataLoader';
 import type { ProcessedTechnology, Category, ExternalEvent } from './types';
 import { CATEGORIES, CATEGORY_COLORS } from './utils/timelineUtils';
@@ -15,6 +16,7 @@ function App() {
   const [hoveredTech, setHoveredTech] = useState<ProcessedTechnology | null>(null);
   const [tooltipPos, setTooltipPos] = useState<{x: number, y: number} | null>(null);
   const [selectedTech, setSelectedTech] = useState<ProcessedTechnology | null>(null);
+  const [showIntro, setShowIntro] = useState(true);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -63,10 +65,10 @@ function App() {
         <div className="text-xs font-light text-[#888]">Timeline of communication technologies from 50,000 BCE to present</div>
       </div>
 
-      {/* Instructions */}
-      <div className="fixed top-5 right-5 text-[10px] text-[#555] max-w-[250px] leading-relaxed bg-[#141414]/95 border border-[#333] p-3 z-10 pointer-events-none">
-        Scroll to zoom • Drag to pan in any direction • Hover over areas for details • Click for more info
-      </div>
+      {/* Intro Overlay */}
+      {showIntro && (
+        <IntroOverlay onClose={() => setShowIntro(false)} />
+      )}
 
       {/* Legend / Controls */}
       <div className="fixed bottom-16 left-5 bg-[#141414]/95 border border-[#333] p-4 z-10 max-w-[200px]">

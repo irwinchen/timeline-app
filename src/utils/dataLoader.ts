@@ -3,12 +3,12 @@ import { generateTimeSeries, createMasterTimeline, resampleSeries } from './time
 
 export async function loadData(): Promise<{ technologies: ProcessedTechnology[], events: ExternalEvent[] }> {
     const [techResponse, eventsResponse] = await Promise.all([
-        fetch('/data/technologies.json'),
-        fetch('/data/events.json')
+        fetch(import.meta.env.BASE_URL + 'data/technologies.json'),
+        fetch(import.meta.env.BASE_URL + 'data/events.json')
     ]);
 
-    const baseData: Technology[] = await techResponse.json();
-    const events: ExternalEvent[] = await eventsResponse.json();
+    const baseData: Technology[] = (await techResponse.json()).technologies;
+    const events: ExternalEvent[] = (await eventsResponse.json()).events;
 
     const masterTimeline = createMasterTimeline();
 

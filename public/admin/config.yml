@@ -1,0 +1,44 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+media_folder: "public/images"
+public_folder: "images"
+
+collections:
+  - name: "data"
+    label: "Data"
+    files:
+      - name: "technologies"
+        label: "Technologies"
+        file: "public/data/technologies.json"
+        fields:
+          - name: "technologies"
+            label: "Technologies List"
+            widget: "list"
+            fields:
+              - {label: "ID", name: "id", widget: "string"}
+              - {label: "Watershed", name: "Watershed", widget: "string"}
+              - {label: "Category", name: "Category", widget: "select", options: ["Oral", "Writing", "Print", "Visual", "Audio", "Electronic", "Broadcast", "Digital", "Infrastructure"]}
+              - {label: "Year (Numeric)", name: "Year_Numeric", widget: "number"}
+              - {label: "Speed (MPH)", name: "Speed_MPH", widget: "number"}
+              - {label: "Access (% Population)", name: "Access_Pop_Percent", widget: "number", value_type: "float"}
+              - {label: "Short Description", name: "Description", widget: "string"}
+              - {label: "Detailed Description", name: "details", widget: "text", required: false}
+              - {label: "Impact", name: "Impact", widget: "text", required: false}
+              - {label: "Evolution", name: "Evolution", widget: "text", required: false}
+              - {label: "Image", name: "image_url", widget: "image", required: false}
+      - name: "events"
+        label: "Events"
+        file: "public/data/events.json"
+        fields:
+          - name: "events"
+            label: "Events List"
+            widget: "list"
+            fields:
+              - {label: "ID", name: "id", widget: "string"}
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Year", name: "year", widget: "number"}
+              - {label: "Description", name: "description", widget: "text"}
