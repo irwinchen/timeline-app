@@ -8,7 +8,7 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ onClose }) => {
     return (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm">
             <div className="bg-[#0a0a0a] border border-[#333] w-full max-w-lg rounded-lg shadow-2xl p-8 relative text-center">
-                <h2 className="text-2xl font-bold text-[#E53E33] mb-4">The History of Human Communication</h2>
+                <h2 className="text-2xl font-bold text-[#E53E33] mb-4">A Timeline of Human Communication</h2>
                 
                 <p className="text-[#e0e0e0] mb-8 leading-relaxed">
                     Explore the evolution of how we connect, from the first spoken words to the digital age. 

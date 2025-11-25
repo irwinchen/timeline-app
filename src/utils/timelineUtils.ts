@@ -51,7 +51,8 @@ export function createMasterTimeline(): number[] {
     addTimelineRange(timeline, -10000, -1000, 500);
     addTimelineRange(timeline, -1000, 0, 100);
     addTimelineRange(timeline, 0, 1800, 50);
-    addTimelineRange(timeline, 1800, 2030, 10);
+    addTimelineRange(timeline, 1800, 1900, 10);
+    addTimelineRange(timeline, 1901, 2030, 1);
     return timeline;
 }
 

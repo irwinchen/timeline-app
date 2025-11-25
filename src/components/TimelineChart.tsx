@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 import type { ProcessedTechnology, Category, ExternalEvent } from '../types';
-import { CATEGORIES, CATEGORY_COLORS, DECLINING_TECHNOLOGIES, formatYear } from '../utils/timelineUtils';
+import { CATEGORY_COLORS, DECLINING_TECHNOLOGIES, formatYear } from '../utils/timelineUtils';
 
 interface TimelineChartProps {
     data: ProcessedTechnology[];
@@ -31,12 +31,8 @@ export const TimelineChart: React.FC<TimelineChartProps> = ({ data, events, onTo
         const g = svg.append('g')
             .attr('transform', `translate(${margin.left},${margin.top})`);
 
-        // Organize technologies by category for consistent ordering
-        const orderedTechnologies: ProcessedTechnology[] = [];
-        CATEGORIES.forEach(cat => {
-            const techs = data.filter(d => d.Category === cat);
-            orderedTechnologies.push(...techs);
-        });
+        // Use data order directly (reversed in JSON)
+        const orderedTechnologies = data;
 
         // Scales
         const xScale = d3.scaleLinear()
@@ -366,6 +362,17 @@ export const TimelineChart: React.FC<TimelineChartProps> = ({ data, events, onTo
                     .style('fill', '#666')
                     .style('font-family', 'Sono, monospace')
                     .style('font-size', '9px');
+
+                // Update Grid
+                g.select<SVGGElement>('.grid')
+                    .call(d3.axisBottom(newXScale)
+                        .tickSize(chartHeight)
+                        .tickFormat(() => ''))
+                    .selectAll('line')
+                    .style('stroke', '#1a1a1a')
+                    .style('stroke-opacity', 0.5);
+                
+                g.select('.grid').select('.domain').remove();
 
                 // Update Present Day
                 const presentDayX = newXScale(2025);

@@ -3,9 +3,10 @@ import { TimelineChart } from './components/TimelineChart';
 import { Tooltip } from './components/Tooltip';
 import { Overlay } from './components/Overlay';
 import { IntroOverlay } from './components/IntroOverlay';
+import { DraggableLegend } from './components/DraggableLegend';
 import { loadData } from './utils/dataLoader';
 import type { ProcessedTechnology, Category, ExternalEvent } from './types';
-import { CATEGORIES, CATEGORY_COLORS } from './utils/timelineUtils';
+import { CATEGORIES } from './utils/timelineUtils';
 
 function App() {
   const [data, setData] = useState<ProcessedTechnology[]>([]);
@@ -70,32 +71,12 @@ function App() {
         <IntroOverlay onClose={() => setShowIntro(false)} />
       )}
 
-      {/* Legend / Controls */}
-      <div className="fixed bottom-16 left-5 bg-[#141414]/95 border border-[#333] p-4 z-10 max-w-[200px]">
-        <div className="font-semibold mb-2 text-[#E53E33] text-[11px]">Categories</div>
-        <div className="flex flex-col gap-1.5">
-          {CATEGORIES.map(cat => (
-            <label key={cat} className="flex items-center gap-2 cursor-pointer hover:bg-white/5 p-0.5 rounded transition-colors">
-              <input 
-                type="checkbox" 
-                checked={selectedCategories.includes(cat as Category)}
-                onChange={() => handleCategoryToggle(cat as Category)}
-                className="hidden"
-              />
-              <div 
-                className={`w-4 h-4 border-[0.5px] border-[#666] transition-opacity ${selectedCategories.includes(cat as Category) ? 'opacity-100' : 'opacity-30'}`}
-                style={{ backgroundColor: CATEGORY_COLORS[cat] }}
-              />
-              <span className={`text-[10px] ${selectedCategories.includes(cat as Category) ? 'text-[#999]' : 'text-[#555]'}`}>
-                {cat}
-              </span>
-            </label>
-          ))}
-        </div>
-        <div className="mt-4 pt-3 border-t border-[#333] text-[9px] text-[#666] leading-relaxed">
-            Each horizontal line represents a communication technology's timeline. Hover for details.
-        </div>
-      </div>
+      {/* Draggable Legend */}
+      <DraggableLegend 
+        categories={CATEGORIES as Category[]}
+        selectedCategories={selectedCategories}
+        onToggleCategory={handleCategoryToggle}
+      />
 
       {/* Main Chart */}
       <div className="w-full h-full">
