@@ -5,8 +5,17 @@ interface IntroOverlayProps {
 }
 
 export const IntroOverlay: React.FC<IntroOverlayProps> = ({ onClose }) => {
+    const [isExiting, setIsExiting] = React.useState(false);
+
+    const handleStart = () => {
+        setIsExiting(true);
+        setTimeout(onClose, 700); // Match transition duration
+    };
+
     return (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div 
+            className={`fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm transition-opacity duration-700 ease-in-out ${isExiting ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+        >
             <div className="bg-[#0a0a0a] border border-[#333] w-full max-w-lg rounded-lg shadow-2xl p-8 relative text-center">
                 <h2 className="text-2xl font-bold text-[#E53E33] mb-4">A Timeline of Human Communication</h2>
                 
@@ -33,8 +42,8 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ onClose }) => {
                 </div>
 
                 <button 
-                    onClick={onClose}
-                    className="bg-[#E53E33] hover:bg-[#ff4d40] text-white font-semibold py-2 px-6 rounded transition-colors duration-200"
+                    onClick={handleStart}
+                    className="bg-[#E53E33] hover:bg-[#ff4d40] cursor-pointer text-white font-semibold py-2 px-6 rounded transition-all duration-200 transform hover:scale-105 active:scale-95 hover:shadow-lg hover:shadow-red-500/20"
                 >
                     Start Exploring
                 </button>

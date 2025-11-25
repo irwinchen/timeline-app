@@ -8,6 +8,43 @@ interface TooltipProps {
 }
 
 export const Tooltip: React.FC<TooltipProps> = ({ tech, position }) => {
+    const tooltipRef = React.useRef<HTMLDivElement>(null);
+    const [adjustedPos, setAdjustedPos] = React.useState<{left: number, top: number} | null>(null);
+
+    React.useLayoutEffect(() => {
+        if (!tech || !position || !tooltipRef.current) return;
+
+        const rect = tooltipRef.current.getBoundingClientRect();
+        const padding = 15; // Padding from mouse
+        const margin = 10; // Margin from screen edge
+
+        let left = position.x + padding;
+        let top = position.y - padding;
+
+        // Check horizontal overflow
+        if (left + rect.width > window.innerWidth - margin) {
+            // Try flipping to left
+            left = position.x - rect.width - padding;
+            
+            // If that also overflows (too far left), just pin to right edge
+            if (left < margin) {
+                left = window.innerWidth - rect.width - margin;
+            }
+        }
+        // Ensure not off-screen left
+        if (left < margin) left = margin;
+
+        // Check vertical overflow
+        if (top + rect.height > window.innerHeight - margin) {
+            // Shift up
+            top = window.innerHeight - rect.height - margin;
+        }
+        // Ensure not off-screen top
+        if (top < margin) top = margin;
+
+        setAdjustedPos({ left, top });
+    }, [tech, position]);
+
     if (!tech || !position) return null;
 
     const categoryColor = CATEGORY_COLORS[tech.Category];
@@ -31,28 +68,26 @@ export const Tooltip: React.FC<TooltipProps> = ({ tech, position }) => {
         return `${startYear} – Present`;
     };
 
-    // Calculate position to keep tooltip on screen
-    const tooltipWidth = 280;
-    const tooltipHeight = 150;
-    let left = position.x + 15;
-    let top = position.y - 15;
-
-    if (left + tooltipWidth > window.innerWidth) {
-        left = position.x - tooltipWidth - 15;
-    }
-    if (top + tooltipHeight > window.innerHeight) {
-        top = window.innerHeight - tooltipHeight - 10;
-    }
+    // Initial render off-screen to measure, or use adjusted position
+    const style: React.CSSProperties = adjustedPos ? {
+        left: adjustedPos.left,
+        top: adjustedPos.top,
+        opacity: 1,
+        visibility: 'visible',
+        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)'
+    } : {
+        left: 0,
+        top: 0,
+        opacity: 0,
+        visibility: 'hidden',
+        pointerEvents: 'none'
+    };
 
     return (
         <div 
+            ref={tooltipRef}
             className="fixed z-50 bg-[#141414]/98 border border-primary p-3 pointer-events-none shadow-lg transition-opacity duration-150 max-w-[280px]"
-            style={{ 
-                left: left, 
-                top: top,
-                opacity: 1,
-                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)'
-            }}
+            style={style}
         >
             <div className="flex justify-between items-start mb-1">
                 <div className="font-semibold text-primary text-[13px] flex-1">{tech.Watershed}</div>

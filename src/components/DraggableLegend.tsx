@@ -19,9 +19,9 @@ export const DraggableLegend: React.FC<DraggableLegendProps> = ({
     const dragOffset = useRef({ x: 0, y: 0 });
     const legendRef = useRef<HTMLDivElement>(null);
 
-    // Set initial position to bottom-left on mount
+    // Set initial position to bottom-right on mount
     useEffect(() => {
-        setPosition({ x: 20, y: window.innerHeight - 400 }); // Start even higher
+        setPosition({ x: window.innerWidth - 220, y: window.innerHeight - 400 }); 
     }, []);
 
     useEffect(() => {
@@ -90,7 +90,7 @@ export const DraggableLegend: React.FC<DraggableLegendProps> = ({
                 </div>
                 <button
                     onClick={toggleOpen}
-                    className="text-[#666] hover:text-white transition-colors p-1 rounded-full border border-[#444] hover:border-[#888] flex items-center justify-center w-6 h-6"
+                    className="text-[#666] hover:text-white cursor-pointer transition-colors p-1 rounded-full border border-[#444] hover:border-[#888] flex items-center justify-center w-6 h-6"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
